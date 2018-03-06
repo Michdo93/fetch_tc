@@ -7,7 +7,7 @@ if (OpenCV_VERSION VERSION_EQUAL "3")
   return()
 endif()
 
-add_library(opencv_rgbd src/normal.cpp
+add_library(opencv_rgbd2 src/normal.cpp
                         src/depth_to_3d.cpp
                         src/depth_cleaner.cpp
                         src/odometry.cpp
@@ -16,11 +16,11 @@ add_library(opencv_rgbd src/normal.cpp
                         src/utils.cpp
 )
 
-target_link_libraries(opencv_rgbd ${OpenCV_LIBS}
+target_link_libraries(opencv_rgbd2 ${OpenCV_LIBS}
                                   ${OpenCV_LIBRARIES}
 )
 
-install(TARGETS opencv_rgbd
+install(TARGETS opencv_rgbd2
         DESTINATION lib
 )
 
@@ -31,7 +31,7 @@ install(TARGETS opencv_rgbd
 
 # Add sample
 add_executable(odometry_evaluation samples/odometry_evaluation.cpp)
-target_link_libraries(odometry_evaluation ${OpenCV_LIBRARIES} opencv_rgbd)
+target_link_libraries(odometry_evaluation ${OpenCV_LIBRARIES} opencv_rgbd2)
 
 # Add some tests
 return()
@@ -44,7 +44,7 @@ add_executable(rgbd_tests test/test_main.cpp
 
 find_library(OPENCV_TS_LIBRARY opencv_ts ${OpenCV_LIB_DIR})
 target_link_libraries(rgbd_tests ${OpenCV_LIBRARIES}
-                                 opencv_rgbd
+                                 opencv_rgbd2
                                  ${OPENCV_TS_LIBRARY}
 )
 
