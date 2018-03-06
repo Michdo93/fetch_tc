@@ -20,7 +20,7 @@ catkin_package(DEPENDS OpenCV ${EXTRA_DEPENDS}
                INCLUDE_DIRS include
                LIBRARIES opencv_candidate
                          ${OPENCV_CREATIVE}
-                         opencv_rgbd
+                         opencv_rgbd2
                          ${opencv_candidate_reconst3d}
 )
 
