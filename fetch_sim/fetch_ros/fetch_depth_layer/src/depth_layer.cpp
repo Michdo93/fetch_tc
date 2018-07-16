@@ -21,6 +21,7 @@
 
 #include <pluginlib/class_list_macros.h>
 #include <fetch_depth_layer/depth_layer.h>
+#include "opencv2/xfeatures2d.hpp"
 
 PLUGINLIB_EXPORT_CLASS(costmap_2d::FetchDepthLayer, costmap_2d::Layer)
 
@@ -145,12 +146,12 @@ void FetchDepthLayer::depthImageCallback(
 
   // Convert to 3d
   cv::Mat points3d;
-  cv::depthTo3d(cv_ptr->image, K_, points3d);
+  cv::rgbd::depthTo3d(cv_ptr->image, K_, points3d);
 
   // Get normals
   if (normals_estimator_.empty())
   {
-    normals_estimator_ = new cv::RgbdNormals(cv_ptr->image.rows,
+    normals_estimator_ = new cv::rgbd::RgbdNormals(cv_ptr->image.rows,
                                              cv_ptr->image.cols,
                                              cv_ptr->image.depth(),
                                              K_);
@@ -161,17 +162,33 @@ void FetchDepthLayer::depthImageCallback(
   // Find plane(s)
   if (plane_estimator_.empty())
   {
-    plane_estimator_ = cv::Algorithm::create<cv::RgbdPlane>("RGBD.RgbdPlane");
+    /// plane_estimator_ = cv::Algorithm::create<cv::rgbd::RgbdPlane>("RGBD.RgbdPlane");
+    plane_estimator_ = new cv::rgbd::RgbdPlane(); 
+    // plane_estimator_ = cv::xfeatures2d::SIFT::create();
+    // plane_estimator_ = cv::xfeatures2d::SURF::create();
     // Model parameters are based on notes in opencv_candidate
-    plane_estimator_->set("sensor_error_a", 0.0075);
-    plane_estimator_->set("sensor_error_b", 0.0);
-    plane_estimator_->set("sensor_error_c", 0.0);
+    // plane_estimator_->set("sensor_error_a", 0.0075);
+    plane_estimator_->setSensorErrorA(0.0075);
+
+    // plane_estimator_->set("sensor_error_b", 0.0);
+    plane_estimator_->setSensorErrorB(0.0);
+
+    // plane_estimator_->set("sensor_error_c", 0.0);
+    plane_estimator_->setSensorErrorC(0.0);
+
     // Image/cloud height/width must be multiple of block size
-    plane_estimator_->set("block_size", 40);
+    // plane_estimator_->set("block_size", 40);
+    plane_estimator_->setBlockSize(40);
+
     // Distance a point can be from plane and still be part of it
-    plane_estimator_->set("threshold", observations_threshold_);
+    // plane_estimator_->set("threshold", observations_threshold_);
+    plane_estimator_->setThreshold(observations_threshold_);
+
+
     // Minimum cluster size to be a plane
-    plane_estimator_->set("min_size", 1000);
+    // plane_estimator_->set("min_size", 1000);
+    plane_estimator_->setMinSize(1000);
+
   }
   cv::Mat planes_mask;
   std::vector<cv::Vec4f> plane_coefficients;

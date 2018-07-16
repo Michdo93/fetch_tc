@@ -26,7 +26,7 @@
 #include <costmap_2d/voxel_layer.h>
 #include <cv_bridge/cv_bridge.h>
 #include <image_transport/image_transport.h>
-#include <opencv2/rgbd/rgbd.hpp>
+#include <opencv2/rgbd.hpp>
 #include <sensor_msgs/image_encodings.h>
 
 namespace costmap_2d
@@ -86,11 +86,11 @@ private:
   cv::Mat K_;
 
   // clean the depth image
-  cv::Ptr<cv::DepthCleaner> depth_cleaner_;
+  cv::Ptr<cv::rgbd::DepthCleaner> depth_cleaner_;
 
   // depth image estimation
-  cv::Ptr<cv::RgbdNormals> normals_estimator_;
-  cv::Ptr<cv::RgbdPlane> plane_estimator_;
+  cv::Ptr<cv::rgbd::RgbdNormals> normals_estimator_;
+  cv::Ptr<cv::rgbd::RgbdPlane> plane_estimator_;
 };
 
 }  // namespace costmap_2d
