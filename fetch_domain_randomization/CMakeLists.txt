@@ -9,6 +9,7 @@ project(fetch_domain_randomization)
 ## is used, also find other catkin packages
 find_package(catkin REQUIRED COMPONENTS
   fetch_gazebo
+  spawn_robot_tools_pkg
   rospy
 )
 

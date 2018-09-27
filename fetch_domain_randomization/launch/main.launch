@@ -12,5 +12,9 @@
     <arg name="pitch" value="0"/>
     <arg name="yaw" value="0.0" />
   </include>
+  
+  
+  <include file="$(find test_moveit_config)/launch/fetch_planning_execution.launch"/>
+  
     
 </launch>

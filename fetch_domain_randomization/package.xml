@@ -10,11 +10,11 @@
 
   <buildtool_depend>catkin</buildtool_depend>
   <build_depend>fetch_gazebo</build_depend>
-  <build_depend>spawn_robot_tools</build_depend>
+  <build_depend>spawn_robot_tools_pkg</build_depend>
   <build_depend>rospy</build_depend>
   <run_depend>fetch_gazebo</run_depend>
   <run_depend>rospy</run_depend>
-  <run_depend>spawn_robot_tools</run_depend>
+  <run_depend>spawn_robot_tools_pkg</run_depend>
 
   <!-- The export tag contains other, unspecified, tags -->
   <export>
