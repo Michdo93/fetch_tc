@@ -1,3 +1,9 @@
 [submodule "moveit_simple_grasps"]
 	path = moveit_simple_grasps
 	url = https://aezquerro@bitbucket.org/theconstructcore/moveit_simple_grasps.git
+[submodule "fetch_gazebo"]
+	path = fetch_gazebo
+	url = https://github.com/fetchrobotics/fetch_gazebo.git
+[submodule "fetch_ros"]
+	path = fetch_ros
+	url = https://github.com/fetchrobotics/fetch_ros.git
