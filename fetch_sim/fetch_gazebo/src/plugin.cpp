@@ -107,15 +107,22 @@ void FetchGazeboPlugin::Init()
   for (physics::Joint_V::iterator it = joints.begin(); it != joints.end(); ++it)
   {
     //get effort limit and continuous state from URDF
-    boost::shared_ptr<const urdf::Joint> urdf_joint = urdfmodel.getJoint((*it)->GetName());
+    std::string joint_name = (*it)->GetName();
+    ROS_ERROR("ModelID=%s", joint_name.c_str());  
+    
+    if (joint_name != "base_link_world_joint")
+    {
+      boost::shared_ptr<const urdf::Joint> urdf_joint = urdfmodel.getJoint((*it)->GetName());
 
-    JointHandlePtr handle(new JointHandle(*it,
-                                          urdf_joint->limits->velocity,
-                                          urdf_joint->limits->effort,
-                                          (urdf_joint->type == urdf::Joint::CONTINUOUS)));
-    joints_.push_back(handle);
-    robot_controllers::JointHandlePtr h(handle);
-    controller_manager_.addJointHandle(h);
+      JointHandlePtr handle(new JointHandle(*it,
+                                            urdf_joint->limits->velocity,
+                                            urdf_joint->limits->effort,
+                                            (urdf_joint->type == urdf::Joint::CONTINUOUS)));
+      joints_.push_back(handle);
+      robot_controllers::JointHandlePtr h(handle);
+      controller_manager_.addJointHandle(h);
+    }
+    
   }
 
   // Init controllers
