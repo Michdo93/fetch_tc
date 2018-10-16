@@ -2,19 +2,24 @@
 <launch>
     
   <!-- Start Gazebo with a blank world -->
-  <include file="$(find fetch_gazebo)/launch/main.launch">
+  <include file="$(find fetch_domain_randomization)/launch/main_fetch_gazebo.launch">
     <arg name="world_name" value="$(find dynamic_objects)/worlds/dynamic_objects_with_camera.world"/>
-    <arg name="pause" value="true"/>
-    <arg name="x" value="1.0" />
+    <arg name="pause" value="false"/>
+    <arg name="x" value="0.0" />
     <arg name="y" value="0.0" />
     <arg name="z" value="0.0" />
     <arg name="roll" value="0"/>
     <arg name="pitch" value="0"/>
-    <arg name="yaw" value="3.14" />
+    <arg name="yaw" value="0.0" />
   </include>
   
   
   <include file="$(find test_moveit_config)/launch/fetch_planning_execution.launch"/>
+  
+  
+
+  <node pkg="tf" type="static_transform_publisher" name="world_frames_connection" args="0.7 0 0 3.14 0 0 /world /odom 100"/>
+
   
     
 </launch>
