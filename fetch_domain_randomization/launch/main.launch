@@ -4,7 +4,8 @@
   <!-- Start Gazebo with a blank world -->
   <include file="$(find fetch_domain_randomization)/launch/main_fetch_gazebo.launch">
     <arg name="world_name" value="$(find dynamic_objects)/worlds/dynamic_objects_with_camera.world"/>
-    <arg name="pause" value="false"/>
+    <arg name="robot" value="fetch"/>
+    <arg name="pause" value="true"/>
     <arg name="x" value="0.0" />
     <arg name="y" value="0.0" />
     <arg name="z" value="0.0" />
@@ -13,12 +14,14 @@
     <arg name="yaw" value="0.0" />
   </include>
   
+  <!-- In this version we ask to not load the robot description because we want it to load it from our own version and 
+  not the one by default in the movit stuff--> 
+  <include file="$(find test_moveit_config)/launch/fetch_planning_execution.launch">
+    <arg name="load_robot_description" value="false"/>
+  </include>
   
-  <include file="$(find test_moveit_config)/launch/fetch_planning_execution.launch"/>
-  
-  
-
-  <node pkg="tf" type="static_transform_publisher" name="world_frames_connection" args="0.7 0 0 3.14 0 0 /world /odom 100"/>
+  <!-- We publish to have the world in the TF space -->
+  <node pkg="tf" type="static_transform_publisher" name="world_frames_connection" args="0.0 0 0 0 0 0 /world /odom 100"/>
 
   
     
