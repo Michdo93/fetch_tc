@@ -3,7 +3,7 @@
     
   <!-- Start Gazebo with a blank world -->
   <include file="$(find fetch_domain_randomization)/launch/main_fetch_gazebo.launch">
-    <arg name="world_name" value="$(find dynamic_objects)/worlds/dynamic_objects_with_camera.world"/>
+    <arg name="world_name" value="$(find dynamic_objects)/worlds/dynamic_objects_with_camera_cornercenter.world"/>
     <arg name="robot" value="fetch"/>
     <arg name="pause" value="false"/>
     <arg name="x" value="0.0" />
@@ -21,7 +21,7 @@
   </include>
   
   <!-- We publish to have the world in the TF space -->
-  <node pkg="tf" type="static_transform_publisher" name="world_frames_connection" args="0.7 0 0 3.14 0 0 /world /odom 100"/>
+  <node pkg="tf" type="static_transform_publisher" name="world_frames_connection" args="1.0 0.3 0 3.14 0 0 /world /odom 100"/>
 
   
     

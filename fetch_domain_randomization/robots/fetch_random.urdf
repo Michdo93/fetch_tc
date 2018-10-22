@@ -28,7 +28,7 @@
   <joint name="base_link_world_joint" type="fixed">
     <parent link="world"/>
     <child link="base_link"/>
-    <origin xyz="0.7 0 0" rpy="0 0 3.14"/>
+    <origin xyz="1.0 0.3 0" rpy="0 0 3.14"/>
   </joint>
   
 
