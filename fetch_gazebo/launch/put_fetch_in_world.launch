@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<launch>
-    <include file="$(find fetchit_challenge)/launch/fetch_robot_spawn.launch">
-        <arg name="x" default="0.0" />
-        <arg name="y" default="0.0" />
-        <arg name="z" default="0.0" />
-        <arg name="yaw" default="0.0" />
-    </include>
-</launch>
