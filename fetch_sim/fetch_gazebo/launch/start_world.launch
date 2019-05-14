@@ -1,11 +1,12 @@
 <launch>
 
     <arg name="debug" default="false"/>
-    <arg name="gui" default="false"/>
+    <arg name="gui" default="true"/>
     <arg name="headless" default="false"/>
     <arg name="pause" default="true"/>
-    <arg name="world_name" default=""/>
+    <arg name="world_name" default="$(find fetch_gazebo)/worlds/empty_with_light.world"/>
     <arg name="use_sim_time" default="true"/>
+    <arg name="verbose" default="true"/>
 
 
     <!-- Start Gazebo with a blank world -->
@@ -16,6 +17,7 @@
         <arg name="use_sim_time" value="$(arg use_sim_time)"/>
         <arg name="headless" value="$(arg headless)"/>
         <arg name="world_name" value="$(arg world_name)"/>
+        <arg name="verbose" value="$(arg verbose)"/>
     </include>
 
 </launch>
