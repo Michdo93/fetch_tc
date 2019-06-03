@@ -40,11 +40,11 @@ from trajectory_msgs.msg import JointTrajectory, JointTrajectoryPoint
 
 arm_joint_names = ["shoulder_pan_joint", "shoulder_lift_joint", "upperarm_roll_joint",
               "elbow_flex_joint", "forearm_roll_joint", "wrist_flex_joint", "wrist_roll_joint"]
-arm_intermediate_positions  = [1.25, 0.0, 0.1, 1.0, 0.0, 0.0, 0.0]
-arm_joint_positions  = [1.25, 0.53, 0.4, 1.0, 0.0, 0.0, 0.0]
+arm_intermediate_positions  = [0.0, -0.4, 0.0, 0.0, 0.0, 0.0, 0.0]
+arm_joint_positions  = [0.0, -0.8, 0.0, 1.6, 0.0, 0.8, 0.0]
 
 head_joint_names = ["head_pan_joint", "head_tilt_joint"]
-head_joint_positions = [0.0, 0.0]
+head_joint_positions = [0.0, 0.7]
 
 if __name__ == "__main__":
     rospy.init_node("prepare_simulated_robot")
@@ -105,7 +105,7 @@ if __name__ == "__main__":
 
     gripper_goal = GripperCommandGoal()
     gripper_goal.command.max_effort = 10.0
-    gripper_goal.command.position = 0.1
+    gripper_goal.command.position = 0.0
 
     rospy.loginfo("Setting positions...")
     head_client.send_goal(head_goal)
