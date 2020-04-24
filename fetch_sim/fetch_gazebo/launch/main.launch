@@ -5,7 +5,8 @@
     <arg name="gui" default="false"/>
     <arg name="headless" default="false"/>
     <arg name="pause" default="true"/>
-    <arg name="world_name" default=""/>
+    <arg name="verbose" default="true"/>
+    <arg name="world_name" default="$(find fetch_gazebo)/worlds/empty_lightspot.world"/>
     <arg name="x" default="0.0" />
     <arg name="y" default="0.0" />
     <arg name="z" default="1.0" />
@@ -19,6 +20,7 @@
         <arg name="debug" value="$(arg debug)" />
         <arg name="gui" value="$(arg gui)" />
         <arg name="paused" value="$(arg pause)"/>
+        <arg name="verbose" value="$(arg verbose)"/>
         <arg name="use_sim_time" value="true"/>
         <arg name="headless" value="$(arg headless)"/>
         <arg name="world_name" value="$(arg world_name)"/>
