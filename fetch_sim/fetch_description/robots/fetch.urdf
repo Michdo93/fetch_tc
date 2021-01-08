@@ -463,7 +463,7 @@
     <visual>
       <origin rpy="0 0 0" xyz="0 0 0" />
       <geometry>
-        <mesh filename="package://fetch_description/meshes/bellows_link.STL" />
+        <mesh filename="package://fetch_description/meshes/bellows_link.dae" />
       </geometry>
       <material name="">
         <color rgba="0 0 0 1" />
@@ -491,7 +491,7 @@
     <visual>
       <origin rpy="0 0 0" xyz="0 0 0" />
       <geometry>
-        <mesh filename="package://fetch_description/meshes/bellows_link.STL" />
+        <mesh filename="package://fetch_description/meshes/bellows_link.dae" />
       </geometry>
       <material name="">
         <color rgba="0 0 0 1" />

@@ -20,7 +20,7 @@
     <fdir1>1 0 0</fdir1>
     <maxVel>1.0</maxVel>
     <minDepth>0.003</minDepth>
-    <material>Gazebo/Black</material>
+    <!-- <material>Gazebo/Black</material> -->
   </gazebo>
   <gazebo reference="l_wheel_link">
     <kp>500000.0</kp>
@@ -30,7 +30,7 @@
     <fdir1>1 0 0</fdir1>
     <maxVel>1.0</maxVel>
     <minDepth>0.003</minDepth>
-    <material>Gazebo/Black</material>
+    <!-- <material>Gazebo/Black</material> -->
   </gazebo>
   <gazebo reference="l_wheel_joint">
     <implicitSpringDamper>1</implicitSpringDamper>
@@ -53,7 +53,7 @@
     <mu2>30.0</mu2>
     <maxVel>1.0</maxVel>
     <minDepth>0.001</minDepth>
-    <material>Gazebo/Grey</material>
+    <!-- <material>Gazebo/Grey</material> -->
   </gazebo>
   <gazebo reference="l_gripper_finger_link">
     <kp>1000000.0</kp>
@@ -62,7 +62,7 @@
     <mu2>30.0</mu2>
     <maxVel>1.0</maxVel>
     <minDepth>0.001</minDepth>
-    <material>Gazebo/Grey</material>
+    <!-- <material>Gazebo/Grey</material> -->
   </gazebo>
 
   <!-- SICK TIM561 (25m Range) -->
@@ -141,10 +141,10 @@
 
   <!-- Color the bellows -->
   <gazebo reference="bellows_link">
-    <material>Gazebo/Black</material>
+    <!-- <material>Gazebo/Black</material> -->
   </gazebo>
   <gazebo reference="bellows_link2">
-    <material>Gazebo/Black</material>
+    <!-- <material>Gazebo/Black</material> -->
   </gazebo>
 
   <!-- Color the estop -->
