@@ -9,14 +9,14 @@
 
     <include>
       <uri>model://demo_cube</uri>
-      <name>butter</name>
-      <pose>0 -1.456922 1.005 0 0 0 0</pose>
+      <name>demo_cube</name>
+      <pose>0.70 0.0 0.45 0 0 0 0</pose>
     </include>
 
     <include>
       <uri>model://demo_table</uri>
-      <name>butter</name>
-      <pose>0 -1.456922 1.005 0 0 0 0</pose>
+      <name>demo_table</name>
+      <pose>0.885 0 0 0 0 0 0</pose>
     </include>
 
 
