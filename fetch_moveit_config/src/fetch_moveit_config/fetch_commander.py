@@ -15,8 +15,9 @@ class FetchCommander(object):
         moveit_commander.roscpp_initialize(sys.argv)
         
         self.robot = moveit_commander.RobotCommander()
-        self.scene = moveit_commander.PlanningSceneInterface()    
-        self.group = moveit_commander.MoveGroupCommander("arm")
+        self.scene = moveit_commander.PlanningSceneInterface()
+        print("###### Setting Group Moveit with 30 seconds wait...")  
+        self.group = moveit_commander.MoveGroupCommander("arm", wait_for_servers=30.0)
 
         self.pose_target = geometry_msgs.msg.Pose()
         
