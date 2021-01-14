@@ -16,7 +16,7 @@ class FetchCommander(object):
         
         self.robot = moveit_commander.RobotCommander()
         self.scene = moveit_commander.PlanningSceneInterface()
-        print("###### Setting Group Moveit with 30 seconds wait...")  
+        print("###### Setting Group Moveit with 30 seconds wait...")
         self.group = moveit_commander.MoveGroupCommander("arm", wait_for_servers=30.0)
 
         self.pose_target = geometry_msgs.msg.Pose()
@@ -35,10 +35,6 @@ class FetchCommander(object):
     def move_joints_traj(self, joint_positions):
         
         self.group_variable_values = self.group.get_current_joint_values()
-        print ("Group Vars:")
-        print (self.group_variable_values)
-        print ("Point:")
-        print (joint_positions)
         self.group_variable_values[0] = joint_positions[0]
         self.group_variable_values[1] = joint_positions[1]
         self.group_variable_values[2] = joint_positions[2]
