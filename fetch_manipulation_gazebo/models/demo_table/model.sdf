@@ -2,7 +2,7 @@
 <sdf version='1.4'>
   <model name="demo_table">      
       <static>1</static>
-      <link name='link'>
+      <link name='link_demo_table'>
         <inertial>
           <mass>0.25</mass>
           <inertia>
@@ -14,10 +14,10 @@
             <izz>0.001</izz>
           </inertia>
         </inertial>
-        <collision name='collision'>
+        <collision name='collision_demo_table'>
           <geometry>
             <box>
-              <size>-0.23 0 0.215</size>
+              <size>0.47 0.46 0.3</size>
             </box>
           </geometry>
           <surface>
@@ -37,16 +37,16 @@
             </contact>
           </surface>
         </collision>
-        <visual name='visual'>
+        <visual name='visual_demo_table'>
           <geometry>
             <box>
-              <size>-0.23 0 0.215</size>
+              <size>0.47 0.46 0.3</size>
             </box>
           </geometry>
           <material>
             <script>
               <uri>file://media/materials/scripts/gazebo.material</uri>
-              <name>Gazebo/Blue</name>
+              <name>Gazebo/Red</name>
             </script>
           </material>
         </visual>
