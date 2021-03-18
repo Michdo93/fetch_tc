@@ -2,7 +2,7 @@
 
     <arg name="robot" default="fetch"/>
     <arg name="debug" default="false"/>
-    <arg name="gui" default="false"/>
+    <arg name="gui" default="true"/>
     <arg name="headless" default="false"/>
     <arg name="pause" default="false"/>
     <arg name="verbose" default="true"/>
